@@ -32,6 +32,20 @@
   gtag('set', 'url_passthrough', true);   // mantém o gclid na navegação mesmo sem cookies
   gtag('set', 'ads_data_redaction', true);
 
+  /* Microsoft Clarity (mapa de calor e gravações) — só carrega com consentimento */
+  var clarityAtivo = !!C.clarityId && C.clarityId.indexOf('XXXX') === -1;
+  var clarityCarregado = false;
+  function carregarClarity() {
+    if (!clarityAtivo || clarityCarregado) return;
+    clarityCarregado = true;
+    (function (c, l, a, r, i, t, y) {
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+      t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+    })(window, document, 'clarity', 'script', C.clarityId);
+    window.clarity('consent');
+  }
+
   function concederConsentimento() {
     gtag('consent', 'update', {
       ad_storage: 'granted',
@@ -39,6 +53,7 @@
       ad_personalization: 'granted',
       analytics_storage: 'granted'
     });
+    carregarClarity();
   }
   if (lsGet('rr_cookies') === 'aceito') concederConsentimento();
 

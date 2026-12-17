@@ -31,7 +31,11 @@ window.RR_CONFIG = {
   },
 
   /* Opcional: ID do Google Analytics 4 (G-XXXXXXX). Deixe vazio se não usar. */
-  ga4Id: '',
+  ga4Id: 'G-1VKN3KLDMH',
+
+  /* Opcional: ID do projeto no Microsoft Clarity (mapa de calor). Só carrega
+     depois que o visitante aceita os cookies. Deixe vazio se não usar. */
+  clarityId: '',
 
   /* ---------------- Origem do lead (UTMs / gclid) ---------------- */
   incluirOrigemNaMensagem: true,  // adiciona "Origem: google / cpc / campanha" no fim da mensagem
